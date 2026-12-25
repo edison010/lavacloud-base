@@ -1,0 +1,30 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: lavacloud
+      POSTGRES_PASSWORD: lavacloud
+      POSTGRES_DB: lavacloud
+    ports: ["5432:5432"]
+    volumes:
+      - ./db/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - pgdata:/var/lib/postgresql/data
+
+  api:
+    build: ./apps/api
+    env_file: .env
+    environment:
+      DATABASE_URL: postgres://lavacloud:lavacloud@db:5432/lavacloud
+    ports: ["4000:4000"]
+    depends_on: [db]
+
+  web:
+    image: node:22-alpine
+    working_dir: /app
+    command: sh -c "npm install && npm run dev -w apps/web -- --host"
+    volumes: [".:/app"]
+    ports: ["5173:5173"]
+    depends_on: [api]
+
+volumes:
+  pgdata:

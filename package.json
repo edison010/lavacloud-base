@@ -1,0 +1,13 @@
+{
+  "name": "lavacloud-base",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Base pública de LavaCloud: gestión de lavanderías en la nube",
+  "workspaces": ["apps/*", "packages/*"],
+  "scripts": {
+    "dev": "npm run dev --workspaces --if-present",
+    "build": "npm run build -w apps/web",
+    "test": "npm test --workspaces --if-present"
+  },
+  "engines": { "node": ">=22" }
+}

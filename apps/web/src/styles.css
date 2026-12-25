@@ -1,0 +1,17 @@
+:root { font-family: Inter, "Segoe UI", system-ui, sans-serif; color: #0f172a; background: #f1f5f9; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+.app { display: grid; grid-template-columns: 240px 1fr; min-height: 100vh; }
+aside { background: #0b1220; color: #e2e8f0; padding: 24px 16px; }
+aside h1 { font-size: 22px; margin: 0 0 24px; color: #38bdf8; }
+nav { display: grid; gap: 6px; }
+nav button { text-align: left; background: transparent; color: inherit; border: 0; padding: 10px 12px; border-radius: 8px; cursor: pointer; font-size: 15px; }
+nav button.activo, nav button:hover { background: #1e293b; color: #38bdf8; }
+main { padding: 32px; }
+section { background: white; border-radius: 14px; padding: 24px; box-shadow: 0 1px 3px rgb(0 0 0 / 0.08); }
+.servicios { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.servicios button, section > button { background: #0ea5e9; color: white; border: 0; padding: 10px 14px; border-radius: 8px; cursor: pointer; }
+section > button:disabled { background: #94a3b8; cursor: default; }
+.totales { font-size: 17px; }
+.pendiente { color: #334155; }
+.nota { color: #94a3b8; font-size: 14px; }
